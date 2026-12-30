@@ -134,12 +134,6 @@ satellite = st.sidebar.selectbox(
     options=list(BANDAS_SATELITE.keys())
 )
 
-hora = st.sidebar.selectbox(
-    "Seleccionar hora",
-    [f"H{i:02d}" for i in range(1, 25)],
-    index=0
-)
-
 st.sidebar.subheader("Zona de estudio")
 latitud = st.sidebar.number_input(
     "Latitud del centro", min_value=-90.0, max_value=90.0,
@@ -153,10 +147,12 @@ longitud = st.sidebar.number_input(
 st.sidebar.subheader("Índices espectrales")
 
 indices_tierra = st.sidebar.multiselect(
+    "Índices de tierra",
     options=list(INDICES_TIERRA.keys())
 )
 
 indices_agua = st.sidebar.multiselect(
+    "Índices de agua",
     options=list(INDICES_AGUA.keys())
 )
 # Localización: solo se pide si hay algún índice de agua seleccionado
