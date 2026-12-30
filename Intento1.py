@@ -23,7 +23,7 @@ from branca.colormap import LinearColormap
 # =====================================================
 st.set_page_config(
     page_title="Analisis de indices espectrales",
-    page_icon="",
+    page_icon="Logo_GTI.ico",
     layout="wide"
 )
 
@@ -42,7 +42,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.title("Analizador de indices espectrales")
-st.caption("Datos de las estaciones de medición")
+st.caption("Cálculo y comparación de índices espectrales a partir de imágenes Sentinel-2 y Landsat mediante Google Earth Engine.")
 # =====================================================
 # 2. OBTECCION Y CARGA DE DATOS EN TIEMPO REAL
 # =====================================================
@@ -84,7 +84,7 @@ BANDAS_SATELITE = {
 INDICES_TIERRA = {
     "EVI": "tierra",
     "NBR": "tierra", 
-    "DNBR": "tierra",
+    "SAVI": "tierra",
 
 }
 INDICES_AGUA = {
@@ -198,3 +198,24 @@ def EVI(image):
         'BLUE' : image.select("B2").multiply(0.0001),  # Azul
     })
     return EVI
+
+def mapa_indice():
+    pass
+
+def mapa_comparacion():
+    pass
+
+# =====================================================
+# 5. PESTAÑAS
+# =====================================================
+tab_indice, tab_comparacion = st.tabs([
+    "🗺️ Visualización del índice",
+    "⚖️ Comparación de índices",
+])
+
+with tab_indice:
+   mapa_indice()
+
+with tab_comparacion:
+   mapa_comparacion()
+   
